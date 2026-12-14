@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xác nhận ra về – KTX</title>
+<style>
+  :root { --xanh:#1a73e8; --xanh-d:#1557b0; --do:#d93025; --luc:#188038; --cam:#e37400; --vien:#dadce0; --nen:#f5f7fa; --chu:#202124; --phu:#5f6368; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--nen); color:var(--chu); font-size:16px; }
+  header { background:var(--xanh); color:#fff; padding:14px 16px; }
+  header h1 { margin:0; font-size:18px; }
+  header small { opacity:.9; }
+  .wrap { max-width:760px; margin:0 auto; padding:12px; }
+  .vaitro { display:flex; gap:8px; margin-bottom:12px; }
+  .vaitro button { flex:1; padding:12px; border:1px solid var(--vien); background:#fff; border-radius:10px; font-size:15px; cursor:pointer; }
+  .vaitro button.on { background:var(--xanh); color:#fff; border-color:var(--xanh); font-weight:600; }
+  .card { background:#fff; border:1px solid var(--vien); border-radius:12px; padding:14px; margin-bottom:12px; }
+  label { display:block; font-size:14px; color:var(--phu); margin:10px 0 4px; }
+  select, input[type=text], input[type=password], input[type=date], input[type=time], input[type=datetime-local], input[type=number], textarea {
+    width:100%; padding:11px; border:1px solid var(--vien); border-radius:8px; font-size:16px; background:#fff; font-family:inherit; }
+  textarea:disabled { background:#f1f3f4; color:var(--phu); }
+  button.btn { width:100%; padding:13px; margin-top:12px; border:0; border-radius:10px; background:var(--xanh); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  button.btn:hover { background:var(--xanh-d); }
+  button.btn:disabled { background:#aab4c3; cursor:not-allowed; }
+  button.btn.phu { background:#fff; color:var(--xanh); border:1px solid var(--xanh); }
+  button.btn-nho { padding:5px 10px; border:1px solid var(--xanh); background:#fff; color:var(--xanh); border-radius:6px; font-size:13px; cursor:pointer; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+  .btn-chup { display:block; width:100%; padding:13px; margin-top:6px; border:2px dashed var(--xanh); border-radius:10px; background:#e8f0fe; color:var(--xanh-d); font-size:16px; font-weight:600; text-align:center; cursor:pointer; }
+  .btn-chup:active { background:#d2e3fc; }
+  .pt { display:flex; gap:10px; align-items:center; padding:12px; border:2px solid var(--vien); border-radius:10px; margin-top:8px; cursor:pointer; color:var(--chu); }
+  .pt.on { border-color:var(--xanh); background:#e8f0fe; }
+  .pt.camtuc.on { border-color:var(--do); background:#fce8e6; color:#a50e0e; }
+  .pt input { width:20px; height:20px; }
+  .tb { padding:10px 12px; border-radius:8px; margin:10px 0; font-size:15px; line-height:1.45; }
+  .tb.loi { background:#fce8e6; color:#a50e0e; }
+  .tb.ok { background:#e6f4ea; color:#0d652d; }
+  .tb.canh { background:#fef7e0; color:#8a5a00; }
+  .tb.tin { background:#e8f0fe; color:#174ea6; }
+  .nhan { display:inline-block; padding:4px 12px; border-radius:20px; font-size:14px; font-weight:600; }
+  .nhan.luc { background:#e6f4ea; color:var(--luc); }
+  .nhan.do { background:#fce8e6; color:var(--do); }
+  .nhan.cam { background:#fef7e0; color:var(--cam); }
+  .xem h2 { margin:0 0 8px; font-size:15px; letter-spacing:.5px; color:var(--phu); }
+  .xem img { width:100%; max-height:420px; object-fit:contain; background:#000; border-radius:10px; margin:10px 0; }
+  .dong { padding:10px 0; border-bottom:1px solid #eee; }
+  .dong:last-child { border-bottom:0; }
+  .dong .k { font-size:13px; color:var(--phu); }
+  .dong .v { font-size:18px; font-weight:600; }
+  .lichsu { font-size:14px; color:var(--phu); margin:6px 0 0; padding-left:18px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; overflow-x:auto; }
+  .tabs button { flex:1; min-width:80px; padding:10px 8px; border:1px solid var(--vien); background:#fff; border-radius:8px; cursor:pointer; font-size:14px; white-space:nowrap; }
+  .tabs button.on { background:#e8f0fe; border-color:var(--xanh); color:var(--xanh); font-weight:600; }
+  .luoi { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:10px; }
+  .luoi3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+  .o { border:2px solid var(--vien); background:#fff; border-radius:10px; padding:10px; cursor:pointer; text-align:left; font-size:13px; }
+  .o.on { border-color:var(--xanh); background:#e8f0fe; }
+  .o b { display:block; font-size:22px; margin-top:2px; }
+  .cuon { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:8px; border-bottom:1px solid #eee; text-align:left; white-space:nowrap; }
+  th { background:#f1f3f4; position:sticky; top:0; }
+  td.ghichu-col { white-space:normal; min-width:160px; max-width:260px; }
+  #xemTruoc { width:100%; max-height:280px; object-fit:contain; border-radius:10px; background:#000; margin-top:10px; display:none; }
+  .an { display:none !important; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#323232; color:#fff; padding:12px 18px; border-radius:24px; font-size:15px; z-index:50; opacity:0; transition:opacity .25s; pointer-events:none; max-width:90%; text-align:center; }
+  #toast.hien { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Xác nhận ra về – Học sinh nội trú</h1>
+  <small id="dauTrang">Đang tải...</small>
+</header>
+
+<div class="wrap">
+  <div class="vaitro">
+    <button type="button" id="bPH" class="on" onclick="doiVaiTro('ph')">Phụ huynh</button>
+    <button type="button" id="bGV" onclick="doiVaiTro('gv')">Giáo viên quản nhiệm</button>
+  </div>
+
+  <!-- ===================== PHỤ HUYNH ===================== -->
+  <div id="vPH">
+    <div class="card">
+      <label>Lớp</label>
+      <select id="phLop" onchange="phChonLop()"></select>
+      <label>Học sinh</label>
+      <select id="phHS" onchange="phChonHS()"><option value="">-- Chọn học sinh --</option></select>
+    </div>
+    <div id="phKetQua"></div>
+  </div>
+
+  <!-- ===================== GVQN ===================== -->
+  <div id="vGV" class="an">
+    <div id="boxGvDangNhap" class="card">
+      <label>Mật khẩu giáo viên quản nhiệm</label>
+      <input type="password" id="gvMK" autocomplete="current-password" placeholder="Nhập mật khẩu GVQN" onkeydown="if(event.key==='Enter')thucHienDangNhapGV()">
+      <div id="gvLoiDN"></div>
+      <button type="button" class="btn" id="gvBtnDN" onclick="thucHienDangNhapGV()">Đăng nhập</button>
+    </div>
+
+    <div id="gvChinh" class="an">
+      <div class="tabs">
+        <button type="button" id="tRaVe" class="on" onclick="gvTab('RaVe')">Xác nhận ra về</button>
+        <button type="button" id="tCamTuc" onclick="gvTab('CamTuc')">Cấm túc</button>
+        <button type="button" id="tTongQuan" onclick="gvTab('TongQuan')">Tổng quan</button>
+        <button type="button" id="tCaiDat" onclick="gvTab('CaiDat')">Cài đặt</button>
+        <button type="button" onclick="gvThoat()">Thoát</button>
+      </div>
+
+      <!-- Xác nhận ra về -->
+      <div id="pRaVe" class="card">
+        <label>Tìm nhanh (tên / lớp / phòng)</label>
+        <input type="text" id="gvTim" placeholder="Để trống nếu chọn theo phòng bên dưới" oninput="gvVeDanhSachChon()">
+        <label><input type="checkbox" id="gvHienCaKTX" onchange="gvVeDanhSachChon()"> Hiện cả học sinh "Ở lại KTX / Cấm túc" và đã ra về</label>
+        <label>Phòng KTX</label>
+        <select id="selGvPhong" onchange="gvVeHSTheoPhong()"><option value="">-- Chọn phòng --</option></select>
+        <label>Học sinh</label>
+        <select id="selGvHS" onchange="gvXuLyChonHS()"><option value="">-- Vui lòng chọn phòng trước --</option></select>
+        <div id="gvThongTinHS"></div>
+
+        <label>Ảnh học sinh (bắt buộc – tự giảm độ phân giải tối đa)</label>
+        <input type="file" id="gvAnh" accept="image/*" capture="environment" class="sr-only" onchange="gvAnhDoi()">
+        <label for="gvAnh" id="gvBtnChup" class="btn-chup">📷 Chụp ảnh học sinh</label>
+        <div id="gvAnhInfo" style="font-size:13px;color:#5f6368;margin-top:6px"></div>
+        <img id="xemTruoc" alt="Ảnh xem trước">
+        <div id="gvLoiRV"></div>
+        <button type="button" class="btn" id="gvBtnRV" disabled onclick="gvXacNhanRaVe()">Xác nhận học sinh ra về</button>
+      </div>
+
+      <!-- Cấm túc -->
+      <div id="pCamTuc" class="an">
+        <div class="card">
+          <b>Quản lý học sinh cấm túc</b>
+          <label>Phòng KTX</label>
+          <select id="selCtPhong" onchange="ctVeHSTheoPhong()"><option value="">-- Chọn phòng --</option></select>
+          <label>Học sinh</label>
+          <select id="selCtHS" onchange="ctXuLyChonHS()"><option value="">-- Vui lòng chọn phòng trước --</option></select>
+          <div id="ctThongTinHS"></div>
+
+          <label class="pt camtuc" id="ctBoxCheck" style="margin-top:12px">
+            <input type="checkbox" id="ctCheck" onchange="ctCapNhatForm()">
+            <span><b>Cấm túc</b> (bắt buộc ở lại KTX, không được ra về)</span>
+          </label>
+          <label for="ctLyDo">Lý do cấm túc</label>
+          <textarea id="ctLyDo" rows="3" maxlength="300" placeholder="Nhập lý do cấm túc (ví dụ: Vi phạm nội quy KTX, đi học muộn...)" disabled></textarea>
+          <div id="ctLoi"></div>
+          <button type="button" class="btn" id="ctBtnLuu" disabled onclick="ctLuu()">Lưu trạng thái cấm túc</button>
+        </div>
+
+        <div class="card">
+          <div id="ctTieuDeDS" style="font-weight:600;margin-bottom:8px">Thống kê học sinh ở lại đợt này</div>
+          <div class="luoi3" id="ctThongKe"></div>
+          <input type="text" id="ctLoc" placeholder="Tìm theo tên / lớp / phòng / lý do" oninput="ctVeBangOLai()">
+          <button type="button" class="btn phu" onclick="tqTai(true, true).then(ctVeDanhSachChon)">Làm mới danh sách</button>
+          <div class="cuon" style="margin-top:10px"><table id="ctBang"></table></div>
+        </div>
+      </div>
+
+      <!-- Tổng quan -->
+      <div id="pTongQuan" class="an">
+        <div class="card">
+          <div id="tqTieuDe" style="font-weight:600;margin-bottom:8px"></div>
+          <div class="luoi" id="tqThongKe"></div>
+          <input type="text" id="tqLoc" placeholder="Tìm theo tên / lớp / phòng / ghi chú" oninput="tqVe()">
+          <button type="button" class="btn phu" onclick="tqTai(true, true)">Làm mới</button>
+          <div class="cuon" style="margin-top:10px"><table id="tqBang"></table></div>
+        </div>
+      </div>
+
+      <!-- Cài đặt -->
+      <div id="pCaiDat" class="an">
+        <div class="card">
+          <b>Thời gian & trạng thái</b>
+          <label>Ngày ra về (đồng thời là mã đợt – đổi ngày mới để bắt đầu tuần mới)</label>
+          <input type="date" id="cdNgay">
+          <label>Giờ khóa xác nhận (trong ngày ra về)</label>
+          <input type="time" id="cdGio">
+          <label>Thời gian bắt đầu cho phép xác nhận (để trống = không giới hạn)</label>
+          <input type="datetime-local" id="cdBatDau">
+          <label>Thông báo khi hết hạn</label>
+          <textarea id="cdThongBao" rows="2"></textarea>
+          <label><input type="checkbox" id="cdMo"> Cho phép phụ huynh xác nhận</label>
+          <div id="cdLoi"></div>
+          <button type="button" class="btn" onclick="cdLuu()">Lưu cài đặt</button>
+        </div>
+        <div class="card">
+          <b>Đổi mật khẩu GVQN</b>
+          <label>Mật khẩu hiện tại</label><input type="password" id="mkCu" autocomplete="current-password">
+          <label>Mật khẩu mới (từ 6 ký tự)</label><input type="password" id="mkMoi" autocomplete="new-password">
+          <div id="mkLoi"></div>
+          <button type="button" class="btn phu" onclick="mkDoi()">Đổi mật khẩu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ==========================================================
+ * DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO DÒNG DƯỚI
+ * ========================================================== */
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztsKDYXrBAvn711ZfujkBiPoYQ72LUlO8nYhCOhC53mC7C5rngoH-Sj1HBjIGMagix/exec';
+
+/* ---------- Tiện ích ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function goi(ten, ...args) {
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('DAN_URL_WEB_APP')) {
+    throw new Error('Chưa cấu hình GOOGLE_SCRIPT_URL trong file index.html');
+  }
+  const res = await fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: ten, args: args })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (data && data.loiServer) throw new Error(data.loiServer);
+  return data;
+}
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('hien'); setTimeout(() => e.classList.remove('hien'), 3200); }
+function tb(loai, t) { return `<div class="tb ${loai}">${esc(t)}</div>`; }
+function loiMang(e) { return 'Lỗi kết nối: ' + (e && e.message ? e.message : e); }
+function dBtn(id, tat, chu) { const b = $(id); b.disabled = tat; if (chu) b.textContent = chu; }
+
+const PT = ['Ở lại KTX', 'Tự di chuyển', 'Phụ huynh đón về'];
+const CHUA_XN_TEXT = 'Chưa có thông tin phụ huynh xác nhận';
+let HS = [], NGAY = '';
+let token = null, DASH = null, NHOM = 'chuaRaVe', CT_NHOM = 'tatCa', timer = null, gvTabHienTai = 'RaVe';
+
+function doiVaiTro(v) {
+  $('bPH').classList.toggle('on', v === 'ph'); $('bGV').classList.toggle('on', v === 'gv');
+  $('vPH').classList.toggle('an', v !== 'ph'); $('vGV').classList.toggle('an', v !== 'gv');
+  if (v !== 'gv') dungTuLamMoi();
+  else {
+    if (!token) setTimeout(() => $('gvMK').focus(), 50);
+    else if (gvTabHienTai === 'TongQuan') batTuLamMoi();
+  }
+}
+
+/* ==========================================================
+ * PHỤ HUYNH
+ * ========================================================== */
+(async function khoiDong() {
+  try {
+    const r = await goi('layDanhSachHS');
+    HS = r.ds; NGAY = r.ngay;
+    $('dauTrang').textContent = 'Ngày ra về: ' + (r.ngay || '(chưa cài đặt)') + (r.khoa ? ' • Khóa xác nhận: ' + r.khoa : '');
+    const lops = [...new Set(HS.map(h => h.lop))];
+    $('phLop').innerHTML = '<option value="">-- Chọn lớp --</option>' + lops.map(l => `<option>${esc(l)}</option>`).join('');
+  } catch (e) { $('dauTrang').textContent = loiMang(e); }
+})();
+
+function phChonLop() {
+  const lop = $('phLop').value;
+  $('phHS').innerHTML = '<option value="">-- Chọn học sinh --</option>' +
+    HS.filter(h => h.lop === lop).map(h => `<option value="${esc(h.ma)}">${esc(h.ten)}</option>`).join('');
+  $('phKetQua').innerHTML = '';
+}
+
+async function phChonHS() {
+  const ma = $('phHS').value;
+  if (!ma) { $('phKetQua').innerHTML = ''; return; }
+  $('phKetQua').innerHTML = '<div class="card">Đang tải...</div>';
+  try { phVe(ma, await goi('layTrangThaiHS', ma)); }
+  catch (e) { $('phKetQua').innerHTML = tb('loi', loiMang(e)); }
+}
+
+function phVe(ma, r) {
+  if (!r.ok) { $('phKetQua').innerHTML = tb('loi', r.loi); return; }
+
+  if (r.mode === 'XEM') {
+    $('phKetQua').innerHTML = `
+      <div class="card xem">
+        <h2>THÔNG TIN HỌC SINH RA VỀ</h2>
+        <span class="nhan luc">Đã ra về</span>
+        ${r.anh ? `<img src="${r.anh}" alt="Ảnh học sinh">` : ''}
+        <div class="dong"><div class="k">Học sinh</div><div class="v">${esc(r.ten)}</div><div class="k">Lớp ${esc(r.lop)} • Phòng ${esc(r.phong)}</div></div>
+        <div class="dong"><div class="k">Thời điểm ra về</div><div class="v">${esc(r.tgRaVe)}</div></div>
+        <div class="dong"><div class="k">Phương thức phụ huynh chọn</div><div class="v">${esc(r.ptRaVe)}</div></div>
+        ${r.ghiChu ? `<div class="dong"><div class="k">Ghi chú phụ huynh</div><div class="v" style="font-size:15px;font-weight:400">${esc(r.ghiChu)}</div></div>` : ''}
+        <div class="dong"><div class="k">Trạng thái</div><div class="v">Đã được GVQN xác nhận</div></div>
+      </div>`;
+    return;
+  }
+
+  const lichSu = r.lichSu.length
+    ? `<div class="k" style="margin-top:12px;font-size:13px;color:#5f6368">Lịch sử xác nhận của phụ huynh</div>
+       <ol class="lichsu">${r.lichSu.map(x => `<li>${esc(x.tg)} – ${esc(x.pt)}${x.ghiChu ? ` (Ghi chú: ${esc(x.ghiChu)})` : ''}</li>`).join('')}</ol>`
+    : '';
+
+  const hienTai = r.camTuc
+    ? ''
+    : r.pt
+      ? `<div class="tb tin">
+           Phụ huynh em <b>${esc(r.ten)}</b> đã xác nhận phương thức ra về: <b>${esc(r.pt)}</b> vào ngày <b>${esc(r.ngay)}</b> (lúc ${esc(r.tgPH)}).
+           ${r.ghiChu ? `<br>Ghi chú: <i>${esc(r.ghiChu)}</i>` : ''}
+         </div>`
+      : `<div class="tb canh">Chưa có thông tin phụ huynh xác nhận.</div>`;
+
+  const dau = `<div class="v" style="font-weight:600">${esc(r.ten)}</div><div style="color:#5f6368;font-size:14px">Lớp ${esc(r.lop)} • Phòng ${esc(r.phong)}</div>`;
+
+  if (!r.choPhep) {
+    $('phKetQua').innerHTML = `
+      <div class="card">
+        ${dau}${hienTai}${tb(r.camTuc ? 'loi' : 'canh', r.lyDo)}
+        <button type="button" class="btn phu" onclick="phChonHS()">🔄 Kiểm tra trạng thái mới nhất</button>
+        ${lichSu}
+      </div>`;
+    return;
+  }
+
+  $('phKetQua').innerHTML = `
+    <div class="card">
+      ${dau}${hienTai}
+      <b>Chọn phương thức ra về</b>
+      ${PT.map(p => `<label class="pt ${p === r.pt ? 'on' : ''}" onclick="phChonPT(this)">
+        <input type="radio" name="pt" value="${esc(p)}" ${p === r.pt ? 'checked' : ''}> ${esc(p)}</label>`).join('')}
+      <label for="phGhiChu">Ghi chú (thông tin người đưa đón hoặc lời nhắn – không bắt buộc)</label>
+      <textarea id="phGhiChu" rows="2" maxlength="300" placeholder="Ví dụ: Bố/Mẹ ... (SĐT ...) đón lúc ...">${esc(r.ghiChu || '')}</textarea>
+      <div id="phLoi"></div>
+      <button type="button" class="btn" id="phBtn" onclick="phGui('${esc(ma)}')">Xác nhận gửi</button>
+      ${r.pt ? `<button type="button" class="btn phu" onclick="phChonHS()">🔄 Kiểm tra trạng thái GVQN mới nhất</button>` : ''}
+      ${lichSu}
+    </div>`;
+}
+
+function phChonPT(el) {
+  document.querySelectorAll('.pt:not(.camtuc)').forEach(e => e.classList.remove('on'));
+  el.classList.add('on');
+}
+
+async function phGui(ma) {
+  const chon = document.querySelector('input[name=pt]:checked');
+  if (!chon) { $('phLoi').innerHTML = tb('loi', 'Vui lòng chọn phương thức ra về.'); return; }
+  const ghiChu = $('phGhiChu') ? $('phGhiChu').value : '';
+  dBtn('phBtn', true, 'Đang gửi...');
+  try {
+    const r = await goi('guiXacNhanPH', ma, chon.value, ghiChu);
+    if (r.ok) {
+      toast('Đã ghi nhận xác nhận');
+      $('phLop').value = '';
+      $('phHS').innerHTML = '<option value="">-- Chọn học sinh --</option>';
+      $('phKetQua').innerHTML = `
+        <div class="card">
+          <div class="tb ok" style="margin:0">
+            <b>Xác nhận thành công!</b><br>
+            Phụ huynh em <b>${esc(r.ten)}</b> (Lớp ${esc(r.lop)}) đã xác nhận phương thức ra về: <b>${esc(r.pt)}</b> vào ngày <b>${esc(r.ngay)}</b> (lúc ${esc(r.tg)}).
+            ${r.ghiChu ? `<br>Ghi chú: <i>${esc(r.ghiChu)}</i>` : ''}
+          </div>
+          <div style="font-size:14px;color:#5f6368;margin-top:10px">
+            Giao diện đã được làm mới. Khi cần xem thông tin &amp; ảnh xác nhận ra về từ GVQN, phụ huynh chọn lại <b>Lớp</b> và <b>Học sinh</b> ở trên.
+          </div>
+          <button type="button" class="btn phu" onclick="$('phKetQua').innerHTML=''">Đóng thông báo</button>
+        </div>`;
+      return;
+    }
+    toast(r.loi);
+    phVe(ma, await goi('layTrangThaiHS', ma));
+    if (!r.daKhoa) { const l = $('phLoi'); if (l) l.innerHTML = tb('loi', r.loi); }
+  } catch (e) { $('phLoi').innerHTML = tb('loi', loiMang(e)); dBtn('phBtn', false, 'Xác nhận gửi'); }
+}
+
+/* ==========================================================
+ * GIÁO VIÊN QUẢN NHIỆM
+ * ========================================================== */
+async function thucHienDangNhapGV() {
+  const mk = $('gvMK').value;
+  if (!mk) { $('gvLoiDN').innerHTML = tb('loi', 'Vui lòng nhập mật khẩu.'); $('gvMK').focus(); return; }
+  dBtn('gvBtnDN', true, 'Đang kiểm tra...'); $('gvLoiDN').innerHTML = '';
+  try {
+    const r = await goi('dangNhapGVQN', mk);
+    if (!r || !r.ok) { $('gvLoiDN').innerHTML = tb('loi', (r && r.loi) || 'Đăng nhập thất bại.'); return; }
+    token = r.token; $('gvMK').value = '';
+    $('boxGvDangNhap').classList.add('an'); $('gvChinh').classList.remove('an');
+    await tqTai(false, true);
+    gvVeDanhSachChon();
+  } catch (e) { $('gvLoiDN').innerHTML = tb('loi', loiMang(e)); }
+  finally { dBtn('gvBtnDN', false, 'Đăng nhập'); }
+}
+
+function gvThoat() {
+  token = null; DASH = null; dungTuLamMoi();
+  $('gvChinh').classList.add('an'); $('boxGvDangNhap').classList.remove('an');
+}
+
+function hetPhien() { toast('Phiên đăng nhập đã hết hạn'); gvThoat(); }
+
+function gvTab(t) {
+  gvTabHienTai = t;
+  ['RaVe', 'CamTuc', 'TongQuan', 'CaiDat'].forEach(x => {
+    $('t' + x).classList.toggle('on', x === t);
+    $('p' + x).classList.toggle('an', x !== t);
+  });
+  dungTuLamMoi();
+  if (t === 'TongQuan') { tqTai(false, true); batTuLamMoi(); }
+  if (t === 'RaVe') tqTai(false, true).then(gvVeDanhSachChon);
+  if (t === 'CamTuc') tqTai(false, true).then(ctVeDanhSachChon);
+  if (t === 'CaiDat') cdTai();
+}
+
+const maPhong_ = h => (h.phong || '').trim() || '__NONE__';
+const tenPhong_ = mp => mp === '__NONE__' ? 'Chưa xếp phòng' : (/^ph[òo]ng/i.test(mp) ? mp : 'Phòng ' + mp);
+
+function gvLocDS_() {
+  if (!DASH) return [];
+  const q = $('gvTim').value.toLowerCase();
+  const caHai = $('gvHienCaKTX').checked;
+  return DASH.ds.filter(h =>
+    (caHai || (!h.raVe && !h.camTuc && h.pt !== 'Ở lại KTX')) &&
+    (h.ten + ' ' + h.lop + ' ' + h.phong).toLowerCase().includes(q)
+  );
+}
+
+function gvVeDanhSachChon() {
+  if (!DASH) return;
+  const dsLoc = gvLocDS_();
+  const giuPhong = $('selGvPhong').value;
+
+  const dem = {};
+  dsLoc.forEach(h => { const mp = maPhong_(h); dem[mp] = (dem[mp] || 0) + 1; });
+  const phongs = Object.keys(dem).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+
+  $('selGvPhong').innerHTML =
+    `<option value="">-- Chọn phòng (${phongs.length} phòng) --</option>` +
+    `<option value="__ALL__" ${giuPhong === '__ALL__' ? 'selected' : ''}>Tất cả các phòng (${dsLoc.length} HS)</option>` +
+    phongs.map(mp => `<option value="${esc(mp)}" ${mp === giuPhong ? 'selected' : ''}>${esc(tenPhong_(mp))} (${dem[mp]} HS)</option>`).join('');
+
+  gvVeHSTheoPhong();
+}
+
+function gvVeHSTheoPhong() {
+  if (!DASH) return;
+  const dsLoc = gvLocDS_();
+  const phong = $('selGvPhong').value;
+  const q = $('gvTim').value.trim();
+  const giuHS = $('selGvHS').value;
+
+  if (!phong && !q) {
+    $('selGvHS').innerHTML = '<option value="">-- Vui lòng chọn phòng trước --</option>';
+    gvXuLyChonHS();
+    return;
+  }
+
+  const ds = (phong && phong !== '__ALL__')
+    ? dsLoc.filter(h => maPhong_(h) === phong)
+    : dsLoc;
+
+  ds.sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+  const hienPhong = !phong || phong === '__ALL__';
+
+  $('selGvHS').innerHTML = '<option value="">-- Chọn học sinh (' + ds.length + ') --</option>' +
+    ds.map(h => `<option value="${esc(h.ma)}" ${h.ma === giuHS ? 'selected' : ''}>${esc(h.ten)} – ${esc(h.lop)}${hienPhong && h.phong ? ' – P.' + esc(h.phong) : ''}${h.raVe ? ' (đã ra về)' : h.camTuc ? ' (cấm túc)' : ''}</option>`).join('');
+  gvXuLyChonHS();
+}
+
+function gvXuLyChonHS() {
+  const ma = $('selGvHS').value;
+  const h = DASH && DASH.ds.find(x => x.ma === ma);
+  if (!h) {
+    $('gvThongTinHS').innerHTML = '';
+  } else {
+    let html = '';
+    if (h.raVe) {
+      html = tb('ok', 'Đã xác nhận ra về lúc ' + h.tgRaVe);
+    } else if (h.camTuc) {
+      html = tb('loi', 'Học sinh đang bị CẤM TÚC (không được ra về). Lý do: ' + (h.lyDoCamTuc || '—'));
+    } else if (h.daXN) {
+      html = tb('tin', 'Phụ huynh chọn: ' + h.pt + ' (lúc ' + h.tgPH + (h.soLanDoi > 1 ? ', đã đổi ' + (h.soLanDoi - 1) + ' lần' : '') + ')');
+    } else {
+      html = tb('canh', CHUA_XN_TEXT);
+    }
+    if (h.ghiChu) html += tb('tin', 'Ghi chú của phụ huynh: ' + h.ghiChu);
+    $('gvThongTinHS').innerHTML = html;
+  }
+  gvCapNhatNut();
+}
+
+function gvCapNhatNut() {
+  const ma = $('selGvHS').value;
+  const h = DASH && DASH.ds.find(x => x.ma === ma);
+  $('gvBtnRV').disabled = !(h && !h.raVe && !h.camTuc && !!window._anh);
+}
+
+async function gvAnhDoi() {
+  const f = $('gvAnh').files[0];
+  if (!f) {
+    window._anh = null;
+    $('xemTruoc').style.display = 'none';
+    $('gvAnhInfo').textContent = '';
+    $('gvBtnChup').textContent = '📷 Chụp ảnh học sinh';
+    gvCapNhatNut();
+    return;
+  }
+  $('gvAnhInfo').textContent = 'Đang nén ảnh...';
+  $('gvLoiRV').innerHTML = '';
+  try {
+    const kq = await nenAnh(f);
+    window._anh = kq.dataUrl;
+    $('xemTruoc').src = kq.dataUrl;
+    $('xemTruoc').style.display = 'block';
+    $('gvAnhInfo').textContent = `Ảnh đã nén tối đa: ${kq.w}×${kq.h} px (~${kq.kb} KB)`;
+    $('gvBtnChup').textContent = '📷 Chụp lại ảnh học sinh';
+  } catch (e) {
+    window._anh = null;
+    $('gvLoiRV').innerHTML = tb('loi', 'Không đọc được ảnh, vui lòng chụp lại.');
+    $('gvAnh').value = '';
+    $('gvAnhInfo').textContent = '';
+  }
+  gvCapNhatNut();
+}
+
+function nenAnh(file, max = 320, q = 0.45) {
+  return new Promise((ok, loi) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * s));
+      const h = Math.max(1, Math.round(img.height * s));
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = c.toDataURL('image/jpeg', q);
+      const kb = Math.max(1, Math.round((dataUrl.length - 23) * 3 / 4 / 1024));
+      ok({ dataUrl, w, h, kb });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); loi(new Error('Không đọc được ảnh')); };
+    img.src = url;
+  });
+}
+
+async function gvXacNhanRaVe() {
+  const ma = $('selGvHS').value;
+  if (!ma || !window._anh) { $('gvLoiRV').innerHTML = tb('loi', 'Cần chọn học sinh và chụp ảnh.'); return; }
+  const h = DASH.ds.find(x => x.ma === ma);
+  if (!confirm('Xác nhận học sinh ' + h.ten + ' (' + h.lop + ') đã ra về?\nSau khi xác nhận, phụ huynh chỉ được xem, không thể thay đổi.')) return;
+  dBtn('gvBtnRV', true, 'Đang lưu...'); $('gvLoiRV').innerHTML = '';
+  try {
+    const r = await goi('xacNhanRaVe', token, ma, window._anh);
+    if (r.hetPhien) return hetPhien();
+    if (!r.ok) { $('gvLoiRV').innerHTML = tb('loi', r.loi); }
+    else {
+      toast('Đã xác nhận ' + h.ten + ' ra về lúc ' + r.tg);
+      window._anh = null;
+      $('gvAnh').value = '';
+      $('xemTruoc').style.display = 'none';
+      $('gvAnhInfo').textContent = '';
+      $('gvBtnChup').textContent = '📷 Chụp ảnh học sinh';
+    }
+    await tqTai(false, true); gvVeDanhSachChon();
+  } catch (e) { $('gvLoiRV').innerHTML = tb('loi', loiMang(e)); }
+  finally { dBtn('gvBtnRV', true, 'Xác nhận học sinh ra về'); gvCapNhatNut(); }
+}
+
+function ctVeDanhSachChon() {
+  if (!DASH) return;
+  const giuPhong = $('selCtPhong').value;
+  const dem = {}, demCT = {};
+  DASH.ds.forEach(h => {
+    const mp = maPhong_(h);
+    dem[mp] = (dem[mp] || 0) + 1;
+    if (h.camTuc) demCT[mp] = (demCT[mp] || 0) + 1;
+  });
+  const phongs = Object.keys(dem).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+
+  $('selCtPhong').innerHTML =
+    `<option value="">-- Chọn phòng (${phongs.length} phòng) --</option>` +
+    phongs.map(mp => `<option value="${esc(mp)}" ${mp === giuPhong ? 'selected' : ''}>${esc(tenPhong_(mp))} (${dem[mp]} HS${demCT[mp] ? ' • ' + demCT[mp] + ' cấm túc' : ''})</option>`).join('');
+
+  ctVeHSTheoPhong();
+  ctVeBangOLai();
+}
+
+function ctVeHSTheoPhong() {
+  if (!DASH) return;
+  const phong = $('selCtPhong').value;
+  const giuHS = $('selCtHS').value;
+  if (!phong) {
+    $('selCtHS').innerHTML = '<option value="">-- Vui lòng chọn phòng trước --</option>';
+    ctXuLyChonHS();
+    return;
+  }
+  const ds = DASH.ds.filter(h => maPhong_(h) === phong);
+  ds.sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+  $('selCtHS').innerHTML = '<option value="">-- Chọn học sinh (' + ds.length + ') --</option>' +
+    ds.map(h => `<option value="${esc(h.ma)}" ${h.ma === giuHS ? 'selected' : ''}>${esc(h.ten)} – ${esc(h.lop)}${h.camTuc ? ' [CẤM TÚC]' : h.oLai ? ' [Ở lại KTX]' : h.raVe ? ' (đã ra về)' : ''}</option>`).join('');
+  ctXuLyChonHS();
+}
+
+function ctXuLyChonHS() {
+  const ma = $('selCtHS').value;
+  const h = DASH && DASH.ds.find(x => x.ma === ma);
+  $('ctLoi').innerHTML = '';
+  if (!h) {
+    $('ctThongTinHS').innerHTML = '';
+    $('ctCheck').checked = false;
+    $('ctLyDo').value = '';
+  } else {
+    let html = '';
+    if (h.raVe) html = tb('canh', 'Học sinh đã xác nhận ra về lúc ' + h.tgRaVe + ' (không thể đặt cấm túc).');
+    else if (h.camTuc) html = tb('loi', 'Đang bị CẤM TÚC – Lý do: ' + (h.lyDoCamTuc || '—'));
+    else if (h.daXN) html = tb('tin', 'Phụ huynh đang chọn: ' + h.pt + ' (lúc ' + h.tgPH + ')');
+    else html = tb('canh', CHUA_XN_TEXT);
+    $('ctThongTinHS').innerHTML = html;
+    $('ctCheck').checked = !!h.camTuc;
+    $('ctLyDo').value = h.lyDoCamTuc || '';
+  }
+  ctCapNhatForm();
+}
+
+function ctCapNhatForm() {
+  const ma = $('selCtHS').value;
+  const h = DASH && DASH.ds.find(x => x.ma === ma);
+  const hopLe = !!(h && !h.raVe);
+  $('ctCheck').disabled = !hopLe;
+  const dangTich = $('ctCheck').checked;
+  $('ctBoxCheck').classList.toggle('on', dangTich);
+  $('ctLyDo').disabled = !(hopLe && dangTich);
+  $('ctBtnLuu').disabled = !hopLe;
+}
+
+async function ctLuu() {
+  const ma = $('selCtHS').value;
+  const h = DASH && DASH.ds.find(x => x.ma === ma);
+  if (!h) return;
+  const camTuc = $('ctCheck').checked;
+  const lyDo = $('ctLyDo').value.trim();
+  if (camTuc && !lyDo) {
+    $('ctLoi').innerHTML = tb('loi', 'Vui lòng nhập lý do cấm túc.');
+    $('ctLyDo').focus();
+    return;
+  }
+  dBtn('ctBtnLuu', true, 'Đang lưu...'); $('ctLoi').innerHTML = '';
+  try {
+    const r = await goi('capNhatCamTuc', token, ma, camTuc, lyDo);
+    if (r.hetPhien) return hetPhien();
+    if (!r.ok) { $('ctLoi').innerHTML = tb('loi', r.loi); return; }
+    toast(camTuc ? ('Đã lưu cấm túc: ' + h.ten) : ('Đã bỏ cấm túc: ' + h.ten));
+    await tqTai(false, true);
+    ctVeDanhSachChon();
+  } catch (e) { $('ctLoi').innerHTML = tb('loi', loiMang(e)); }
+  finally { dBtn('ctBtnLuu', false, 'Lưu trạng thái cấm túc'); ctCapNhatForm(); }
+}
+
+function ctChonNhanh(ma) {
+  const h = DASH && DASH.ds.find(x => x.ma === ma);
+  if (!h) return;
+  $('selCtPhong').value = maPhong_(h);
+  ctVeHSTheoPhong();
+  $('selCtHS').value = h.ma;
+  ctXuLyChonHS();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function ctNhom(h, k) {
+  if (k === 'camTuc') return h.camTuc;
+  if (k === 'oLaiKTX') return h.oLai && !h.camTuc;
+  return h.oLai;
+}
+
+function ctVeBangOLai() {
+  if (!DASH) return;
+  const d = DASH.ds;
+  const soCT = d.filter(h => h.camTuc).length;
+  const soOL = d.filter(h => h.oLai && !h.camTuc).length;
+  const soTong = d.filter(h => h.oLai).length;
+
+  $('ctTieuDeDS').textContent = `Thống kê học sinh ở lại đợt ${DASH.ngay || ''}`;
+  const theCT = [
+    ['camTuc', 'Đang bị cấm túc', soCT],
+    ['oLaiKTX', 'Ở lại KTX (PH chọn)', soOL],
+    ['tatCa', 'Tổng ở lại', soTong]
+  ];
+  $('ctThongKe').innerHTML = theCT.map(([k, t, n]) =>
+    `<button type="button" class="o ${CT_NHOM === k ? 'on' : ''}" onclick="CT_NHOM='${k}';ctVeBangOLai()">${t}<b>${n}</b></button>`).join('');
+
+  const q = ($('ctLoc').value || '').toLowerCase();
+  const ds = d.filter(h => ctNhom(h, CT_NHOM) && (h.ten + ' ' + h.lop + ' ' + h.phong + ' ' + (h.lyDoCamTuc || '')).toLowerCase().includes(q));
+  ds.sort((a, b) => (a.camTuc === b.camTuc ? 0 : a.camTuc ? -1 : 1) || a.phong.localeCompare(b.phong, 'vi', { numeric: true }) || a.ten.localeCompare(b.ten, 'vi'));
+
+  $('ctBang').innerHTML = '<tr><th>Họ tên</th><th>Lớp</th><th>Phòng</th><th>Hình thức ở lại</th><th>Lý do cấm túc</th><th>Thao tác</th></tr>' +
+    (ds.map(h => `<tr>
+      <td>${esc(h.ten)}</td>
+      <td>${esc(h.lop)}</td>
+      <td>${esc(h.phong)}</td>
+      <td><span class="nhan ${h.camTuc ? 'do' : 'cam'}">${esc(h.loaiOLai)}</span></td>
+      <td class="ghichu-col">${esc(h.lyDoCamTuc || '—')}</td>
+      <td><button type="button" class="btn-nho" onclick="ctChonNhanh('${esc(h.ma)}')">Chọn</button></td>
+    </tr>`).join('') || '<tr><td colspan="6">Không có học sinh nào trong nhóm này.</td></tr>');
+}
+
+async function tqTai(hienToast, baoLoi) {
+  if (!token) return;
+  const loiEl = $(gvTabHienTai === 'CamTuc' ? 'ctLoi' : 'gvLoiRV');
+  try {
+    const r = await goi('layDashboardGVQN', token);
+    if (r.hetPhien) return hetPhien();
+    if (!r.ok) { if (baoLoi && loiEl) loiEl.innerHTML = tb('loi', r.loi || 'Không tải được dữ liệu.'); return; }
+    DASH = r; tqVe();
+    if (hienToast) toast('Đã làm mới');
+  } catch (e) {
+    if (baoLoi && loiEl) loiEl.innerHTML = tb('loi', loiMang(e));
+  }
+}
+
+function tqNhom(h, n) {
+  if (n === 'daXN') return h.daXN;
+  if (n === 'chuaXN') return !h.daXN && !h.camTuc;
+  if (n === 'daRaVe') return h.raVe;
+  if (n === 'camTuc') return h.camTuc;
+  if (n === 'oLai') return h.oLai;
+  return !h.raVe && !h.camTuc && h.pt !== 'Ở lại KTX';
+}
+
+function tqVe() {
+  if (!DASH) return;
+  const d = DASH.ds, tong = d.length;
+  $('tqTieuDe').textContent = 'Ngày ra về ' + DASH.ngay + (DASH.khoa ? ' • Khóa: ' + DASH.khoa : '') + ' • Tổng ' + tong + ' học sinh';
+  const the = [
+    ['daXN', 'Đã xác nhận phương thức'],
+    ['chuaXN', 'Chưa xác nhận'],
+    ['daRaVe', 'Đã thực tế ra về'],
+    ['chuaRaVe', 'Chưa ra về'],
+    ['camTuc', 'Đang bị cấm túc'],
+    ['oLai', 'Ở lại KTX (tổng)']
+  ];
+  $('tqThongKe').innerHTML = the.map(([k, t]) =>
+    `<button type="button" class="o ${NHOM === k ? 'on' : ''}" onclick="NHOM='${k}';tqVe()">${t}<b>${d.filter(h => tqNhom(h, k)).length}</b></button>`).join('');
+  const q = $('tqLoc').value.toLowerCase();
+  const rows = d.filter(h => tqNhom(h, NHOM) && (h.ten + ' ' + h.lop + ' ' + h.phong + ' ' + (h.ghiChu || '') + ' ' + (h.lyDoCamTuc || '')).toLowerCase().includes(q));
+  $('tqBang').innerHTML = '<tr><th>Họ tên</th><th>Lớp</th><th>Phòng</th><th>Phương thức / Cấm túc</th><th>Ghi chú / Lý do</th><th>PH xác nhận lúc</th><th>Giờ ra về</th></tr>' +
+    (rows.map(h => `<tr>
+      <td>${esc(h.ten)}</td>
+      <td>${esc(h.lop)}</td>
+      <td>${esc(h.phong)}</td>
+      <td>${h.camTuc ? '<span class="nhan do">Cấm túc</span>' : esc(h.pt)}</td>
+      <td class="ghichu-col">${esc(h.camTuc ? ('Lý do: ' + h.lyDoCamTuc + (h.ghiChu ? ' | PH: ' + h.ghiChu : '')) : (h.ghiChu || '—'))}</td>
+      <td>${esc(h.tgPH || '—')}</td>
+      <td>${esc(h.tgRaVe || '—')}</td>
+    </tr>`).join('') || '<tr><td colspan="7">Không có học sinh nào.</td></tr>');
+}
+
+function batTuLamMoi() { dungTuLamMoi(); timer = setInterval(() => { if (token && !document.hidden) tqTai(); }, 45000); }
+function dungTuLamMoi() { if (timer) { clearInterval(timer); timer = null; } }
+
+const ngayVeInput = s => { const m = String(s).match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+const inputVeNgay = s => { const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+
+async function cdTai() {
+  try {
+    const r = await goi('layCaiDat', token);
+    if (r.hetPhien) return hetPhien();
+    $('cdNgay').value = ngayVeInput(r.ngay);
+    $('cdGio').value = r.gioKhoa;
+    $('cdMo').checked = r.mo;
+    $('cdThongBao').value = r.thongBao;
+    const m = String(r.batDau).match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})$/);
+    $('cdBatDau').value = m ? `${m[3]}-${m[2]}-${m[1]}T${m[4]}` : '';
+  } catch (e) { $('cdLoi').innerHTML = tb('loi', loiMang(e)); }
+}
+
+async function cdLuu() {
+  let bd = '';
+  const v = $('cdBatDau').value;
+  if (v) { const [d, g] = v.split('T'); bd = inputVeNgay(d) + ' ' + g; }
+  try {
+    const r = await goi('luuCaiDat', token, {
+      ngay: inputVeNgay($('cdNgay').value), gioKhoa: $('cdGio').value,
+      mo: $('cdMo').checked, batDau: bd, thongBao: $('cdThongBao').value
+    });
+    if (r.hetPhien) return hetPhien();
+    $('cdLoi').innerHTML = r.ok ? tb('ok', 'Đã lưu cài đặt.') : tb('loi', r.loi);
+    if (r.ok) { toast('Đã lưu cài đặt'); tqTai(); }
+  } catch (e) { $('cdLoi').innerHTML = tb('loi', loiMang(e)); }
+}
+
+async function mkDoi() {
+  try {
+    const r = await goi('doiMatKhauGVQN', token, $('mkCu').value, $('mkMoi').value);
+    if (r.hetPhien) return hetPhien();
+    $('mkLoi').innerHTML = r.ok ? tb('ok', 'Đã đổi mật khẩu.') : tb('loi', r.loi);
+    if (r.ok) { $('mkCu').value = ''; $('mkMoi').value = ''; }
+  } catch (e) { $('mkLoi').innerHTML = tb('loi', loiMang(e)); }
+}
+</script>
+</body>
+</html>
